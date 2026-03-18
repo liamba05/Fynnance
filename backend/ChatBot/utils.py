@@ -31,7 +31,7 @@ def get_memory_from_conversation(messages):
     # ask gpt to decide what of the user chats should be deemed memory
     client = OpenAI(api_key=api_key_manager.get_api_key('openai'))
 
-    # RETREIVE THE CURRENT MEMORY SO WE DON'T OVERLAP
+    # RETRIEVE THE CURRENT MEMORY SO WE DON'T OVERLAP
     current_memory = user_data.get_memories()
     # add current_memory into the prompts below to gpt
 
@@ -73,7 +73,7 @@ def save_credit_score(messages):
     completion = client.chat.completions.create(
         model="gpt-4o",
         messages=[{"role":"developer", "content": f"Of the given messages from a user's conversation, extract the user's credit score if it is mentioned, else return -1. Remember \
-                   theat the credit score must be inbetween 300 and 850. If the credit score is not mentioned, return -1. If the credit score is mentioned, return the credit score as a string number and nothing else. \
+                   that the credit score must be between 300 and 850. If the credit score is not mentioned, return -1. If the credit score is mentioned, return the credit score as a string number and nothing else. \
                    "}],
     )
     new_credit = int(completion.choices[0].message.content)
